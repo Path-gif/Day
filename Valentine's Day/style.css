@@ -1,0 +1,323 @@
+:root {
+    --bg-dark: #0f0c0d;
+    --accent-red: #9e001c;
+    --accent: #9e001c;
+    --glow-pink: #ff4d6d;
+    --text-gold: #f5d3a1;
+    --text-dim: #d3baba;
+    --text-main: #f5d3a1;
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background-color: var(--bg-dark);
+    color: var(--text-dim);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(158,0,28,0.15) 0%, rgba(15,12,13,1) 80%);
+    z-index: -1;
+}
+
+header {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(158,0,28,0.05) 0%, transparent 70%);
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.recipient-name {
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-gold);
+    opacity: 0;
+    animation: fadeInName 2s ease-out forwards;
+    animation-delay: .5s;
+}
+
+h1.shimmer-title {
+    font-size: 3.5rem;
+    color: var(--text-gold);
+    margin: 0;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(245,211,161,.4);
+    animation: titleGlow 4s ease-in-out infinite;
+}
+
+#intro-greet {
+    font-style: italic;
+    font-size: 1.2rem;
+    opacity: .8;
+}
+
+.scroll-text {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 30px;
+    animation: fadeReveal 3s ease-in-out infinite;
+}
+
+.heart-icon {
+    font-size: 1.5rem;
+    color: var(--accent);
+    animation: pulse 2s infinite;
+}
+
+#envelope-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg-dark);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    transition: opacity 1s ease;
+}
+
+.envelope-wrapper {
+    cursor: pointer;
+    text-align: center;
+}
+
+.envelope {
+    width: 200px;
+    height: 140px;
+    background: var(--accent);
+    position: relative;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.6);
+    transform-style: preserve-3d;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 85px solid var(--glow-pink);
+    transform-origin: top;
+    transition: transform .6s ease;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.heart-seal {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: white;
+}
+
+.click-me {
+    color: var(--text-gold);
+    letter-spacing: 2px;
+    margin-top: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+
+.moment-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.moment {
+    display: flex;
+    align-items: center;
+    margin-bottom: 150px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1s ease;
+}
+
+.moment.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.moment:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.photo-frame {
+    flex: 1;
+    padding: 12px;
+    background: #1a1a1a;
+    border: 1px solid rgba(245,211,161,.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,.8);
+    border-radius: 6px;
+}
+
+.photo-frame img {
+    width: 100%;
+    border-radius: 4px;
+    display: block;
+}
+
+.text-content {
+    flex: 1;
+    padding: 40px;
+}
+
+.text-content h3 {
+    color: var(--text-gold);
+    font-style: italic;
+}
+
+.text-content p {
+    line-height: 1.6;
+}
+
+
+#lock-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #1a0a0c 0%, #000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: all 1s ease;
+}
+
+.glass-card {
+    background: rgba(255,255,255,.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.1);
+    padding: 3rem;
+    border-radius: 24px;
+    text-align: center;
+    width: 350px;
+}
+
+#password-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(0,0,0,.3);
+    color: white;
+    text-align: center;
+    outline: none;
+}
+
+#password-input:focus {
+    border-color: var(--accent);
+}
+
+.unlock-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.unlock-btn:hover {
+    transform: translateY(-3px);
+}
+
+.error-text {
+    display: none;
+    font-size: .75rem;
+    color: var(--accent);
+    margin-top: 10px;
+}
+
+#typing-container {
+    text-align: center;
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 20px;
+    min-height: 80px;
+}
+
+#typing-text {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-gold);
+}
+
+footer {
+    text-align: center;
+    padding: 100px 20px;
+    color: var(--text-gold);
+}
+
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); opacity:.8; }
+    50% { transform: scale(1.2); opacity:1; }
+}
+
+@keyframes titleGlow {
+    0%,100% { text-shadow: 0 0 15px rgba(245,211,161,.4); }
+    50% { text-shadow: 0 0 30px rgba(245,211,161,.7); }
+}
+
+@keyframes fadeReveal {
+    0%,100% { opacity:.2; }
+    50% { opacity:.7; transform: translateY(-5px); }
+}
+
+@keyframes fadeInName {
+    from { opacity:0; transform:translateY(10px); }
+    to { opacity:.8; transform:translateY(0); }
+}
+
+@keyframes shake {
+    0%,100% { transform:translateX(0); }
+    25% { transform:translateX(-8px); }
+    75% { transform:translateX(8px); }
+}
+
+@media (max-width: 768px) {
+
+    h1.shimmer-title {
+        font-size: 2.2rem;
+    }
+
+    .moment {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    .text-content {
+        padding: 20px;
+    }
+
+    .glass-card {
+        width: 90%;
+        padding: 2rem;
+    }
+}
